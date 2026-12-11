@@ -2,7 +2,7 @@ module github.com/giantswarm/crd-docs-generator
 
 go 1.26.0
 
-toolchain go1.27.1
+toolchain go1.27.5
 
 require (
 	github.com/Masterminds/sprig/v3 v3.3.0
@@ -12,8 +12,8 @@ require (
 	github.com/google/go-cmp v0.7.0
 	github.com/russross/blackfriday/v2 v2.1.0
 	github.com/spf13/cobra v1.10.2
-	k8s.io/apiextensions-apiserver v0.37.0
-	k8s.io/apimachinery v0.37.0
+	k8s.io/apiextensions-apiserver v0.37.4
+	k8s.io/apimachinery v0.37.4
 )
 
 require (
@@ -35,9 +35,9 @@ require (
 	github.com/spf13/pflag v1.0.10 // indirect
 	github.com/x448/float16 v0.8.4 // indirect
 	go.yaml.in/yaml/v2 v2.4.4 // indirect
-	golang.org/x/crypto v0.54.0 // indirect
-	golang.org/x/net v0.57.0 // indirect
-	golang.org/x/text v0.41.0 // indirect
+	golang.org/x/crypto v0.60.0 // indirect
+	golang.org/x/net v0.64.0 // indirect
+	golang.org/x/text v0.45.0 // indirect
 	gopkg.in/inf.v0 v0.9.1 // indirect
 	gopkg.in/yaml.v2 v2.4.0 // indirect
 	k8s.io/klog/v2 v2.140.0 // indirect
@@ -48,20 +48,21 @@ require (
 	sigs.k8s.io/structured-merge-diff/v6 v6.4.2 // indirect
 )
 
-// Required until the other dependencies are updated to use the latest version (CVE-2025-22872)
-replace golang.org/x/net v0.37.0 => golang.org/x/net v0.39.0
-
-replace go.opentelemetry.io/otel/sdk v1.40.0 => go.opentelemetry.io/otel/sdk v1.44.0
-
-replace golang.org/x/sys v0.40.0 => golang.org/x/sys v0.46.0
-
-replace golang.org/x/text v0.38.0 => golang.org/x/text v0.40.0
-
 // Pin transitive modules flagged by the OSS Index scan (nancy) in CI.
 // go mod tidy would otherwise resolve them below the fixed versions,
 // because nothing imports them directly.
-replace golang.org/x/mod => golang.org/x/mod v0.40.0
+replace golang.org/x/mod => golang.org/x/mod v0.44.0
 
-replace golang.org/x/crypto => golang.org/x/crypto v0.56.0
+replace golang.org/x/crypto => golang.org/x/crypto v0.61.0
 
 replace google.golang.org/grpc v1.82.1 => google.golang.org/grpc v1.83.2
+
+// OpenTelemetry modules move in lockstep.
+replace (
+	go.opentelemetry.io/otel => go.opentelemetry.io/otel v1.48.0
+	go.opentelemetry.io/otel/exporters/otlp/otlptrace => go.opentelemetry.io/otel/exporters/otlp/otlptrace v1.48.0
+	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc => go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.48.0
+	go.opentelemetry.io/otel/metric => go.opentelemetry.io/otel/metric v1.48.0
+	go.opentelemetry.io/otel/sdk => go.opentelemetry.io/otel/sdk v1.48.0
+	go.opentelemetry.io/otel/trace => go.opentelemetry.io/otel/trace v1.48.0
+)

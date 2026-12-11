@@ -1,4 +1,4 @@
-FROM gsoci.azurecr.io/giantswarm/alpine:3.24.1
+FROM gsoci.azurecr.io/giantswarm/alpine:3.25.0
 
 ARG TARGETARCH
 
