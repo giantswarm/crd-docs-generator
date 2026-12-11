@@ -34,9 +34,7 @@ type CRDItem struct {
 	Topics    []string `yaml:"topics,omitempty"`
 	Providers []string `yaml:"provider,omitempty"`
 	// UserQuestions are questions a reader might search for, in their own
-	// words rather than the schema's. A CRD's own descriptions are Go doc
-	// comments, so they cannot be derived: they are written per resource
-	// here and rendered by the consumer's template.
+	// words rather than the schema's.
 	UserQuestions []string     `yaml:"user_questions,omitempty"`
 	Hidden        bool         `yaml:"hidden,omitempty"`
 	Deprecation   *Deprecation `yaml:"deprecation,omitempty"`
