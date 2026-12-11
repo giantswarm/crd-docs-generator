@@ -23,6 +23,9 @@ source_repositories:
         provider:
           - aws
           - azure
+        user_questions:
+          - How do I install an app on my cluster?
+          - Where do I set an app's configuration values?
         hidden: false
       unpublished.crd:
         hidden: true
