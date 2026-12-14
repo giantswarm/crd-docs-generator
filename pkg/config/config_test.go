@@ -34,7 +34,11 @@ func TestRead(t *testing.T) {
 								Owners:    []string{"owner"},
 								Topics:    []string{"apps"},
 								Providers: []string{"aws", "azure"},
-								Hidden:    false,
+								UserQuestions: []string{
+									"How do I install an app on my cluster?",
+									"Where do I set an app's configuration values?",
+								},
+								Hidden: false,
 							},
 							"unpublished.crd": {
 								Hidden: true,

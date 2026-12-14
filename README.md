@@ -50,6 +50,36 @@ go run main.go --config config.example.yaml
 
 See the `config.example.yaml` file for an idea how to configure your source repositories.
 
+## Reader questions for search
+
+A CRD's `metadata` block can carry `user_questions`, a list of questions a reader might type into a search box. Site search weighs that field heavily, because it is the one place a page says what it answers in a reader's words rather than the schema's.
+
+```yaml
+    metadata:
+      silences.observability.giantswarm.io:
+        owner:
+          - https://github.com/orgs/giantswarm/teams/team-atlas
+        user_questions:
+          - How do I stop an alert from paging me during maintenance?
+```
+
+Write them by hand, one set per CRD. They can't be derived from the CRD, whose descriptions are Go doc comments, and a question built from one reads like a schema field name. That is worse than no question at all: it fills the field with the page's own vocabulary, which is the thing the field exists to supplement, and the reader who searched in their own words still misses the page.
+
+The schema checks only shape. Each question must end in a question mark and stay under 100 characters, matching the front matter checks on the docs site.
+
+### Rendering them
+
+Values reach a template HTML-escaped, because the generator parses with `html/template`. An apostrophe in a question becomes `&#39;` unless the template passes the value through the `raw` function:
+
+```nohighlight
+{{- with .Metadata.UserQuestions }}
+user_questions:
+{{- range . }}
+  - {{ . | raw }}
+{{- end }}
+{{- end }}
+```
+
 ## TODO
 
 - Parse template only once instead of for every CRD

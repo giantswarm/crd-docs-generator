@@ -141,6 +141,17 @@
           },
           "uniqueItems": true
         },
+        "user_questions": {
+          "type": "array",
+          "description": "Questions a reader might search for, in their own words rather than the schema's. Each one ends in a question mark and stays short enough for the docs site's front matter checks.",
+          "items": {
+            "type": "string",
+            "pattern": "\\?$",
+            "minLength": 1,
+            "maxLength": 100
+          },
+          "uniqueItems": true
+        },
         "hidden": {
           "type": "boolean",
           "description": "Whether this CRD should be hidden from documentation",
